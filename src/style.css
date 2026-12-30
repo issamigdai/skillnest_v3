@@ -1,0 +1,167 @@
+:root {
+    --ink: #14333a;
+    --bg: #f3f7f6;
+    --card: #fff;
+    --line: #cfdedb;
+    --main: #0f6b66;
+    --sun: #f2b63d;
+    --muted: #557076
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body {
+    font: 1.05rem/1.55 "Source Sans 3", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column
+}
+
+h1,
+h2,
+.brand {
+    font-family: "Bricolage Grotesque", sans-serif;
+    line-height: 1.15
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3rem)
+}
+
+a {
+    color: var(--main)
+}
+
+.bar {
+    background: var(--ink);
+    padding: 1rem 5%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center
+}
+
+.bar a {
+    color: #fff;
+    text-decoration: none
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: 700
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem
+}
+
+main {
+    width: min(1000px, 90%);
+    margin: 0 auto;
+    padding: 2.5rem 0;
+    flex: 1;
+    display: grid;
+    gap: 1.5rem;
+    align-content: start
+}
+
+footer {
+    padding: 1.5rem 5%;
+    border-top: 1px solid var(--line);
+    color: var(--muted)
+}
+
+.list {
+    display: grid;
+    gap: .75rem
+}
+
+.row {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 8px solid var(--main);
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center
+}
+
+.row.intermediaire {
+    border-left-color: var(--sun)
+}
+
+.row.avance {
+    border-left-color: var(--ink)
+}
+
+.muted {
+    color: var(--muted)
+}
+
+.btn {
+    display: inline-block;
+    background: var(--main);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: .65rem 1.2rem;
+    font: 600 1rem "Source Sans 3", sans-serif;
+    text-decoration: none;
+    cursor: pointer
+}
+
+.btn:hover {
+    background: var(--ink)
+}
+
+:focus-visible {
+    outline: 3px solid var(--sun);
+    outline-offset: 2px
+}
+
+form {
+    display: grid;
+    gap: 1rem;
+    max-width: 460px
+}
+
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    max-width: none
+}
+
+label {
+    display: grid;
+    gap: .3rem;
+    font-weight: 600
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+    padding: .6rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: inherit;
+    width: 100%
+}
+
+progress {
+    width: 180px;
+    accent-color: var(--main)
+}
