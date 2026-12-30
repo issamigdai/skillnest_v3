@@ -1,7 +1,7 @@
 services:
   web:
     build: .
-    container_name: skillnest-web
+    container_name: skillnest_v3_web
     ports:
       - "8081:80"
     volumes:
@@ -12,9 +12,11 @@ services:
 
   db:
     image: mysql:8.4
-    container_name: skillnest-v2-db
+    container_name: skillnest_v3
+    ports:
+      - "56004:3306"
     environment:
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: root123
       MYSQL_DATABASE: skillnest
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     volumes:
@@ -22,10 +24,10 @@ services:
       - ./sql/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
       - db_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot123"]
       interval: 5s
       timeout: 5s
       retries: 20
 
 volumes:
-  db_data: 
+  db_data:
